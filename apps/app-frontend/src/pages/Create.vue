@@ -52,6 +52,14 @@ const messages = defineMessages({
         id: 'create.add-minecraft-folder',
         defaultMessage: 'Add .minecraft folder',
     },
+    gameDownloadTitle: {
+        id: 'create.game-download.title',
+        defaultMessage: 'Game Download Center',
+    },
+    gameDownloadDescription: {
+        id: 'create.game-download.description',
+        defaultMessage: 'Download Java, Bedrock, Horizon or play Eaglercraft.',
+    },
 })
 
 const navigateBack = () => router.push('/library')
@@ -102,6 +110,14 @@ function handleImportExisting() {
                     @click="handleImportExisting"
                 />
             </div>
+
+            <BigOptionButton
+                :icon="SparklesIcon"
+                :title="formatMessage(messages.gameDownloadTitle)"
+                :description="formatMessage(messages.gameDownloadDescription)"
+                no-icon-box
+                @click="router.push('/game-download')"
+            />
 
             <Button type="quiet" class="self-start" @click="navigateBack">
                 <LeftArrowIcon class="size-4" stroke-width="2" />
