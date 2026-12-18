@@ -19,6 +19,12 @@ export const utilityRoutes: RouteRecordRaw[] = [
         meta: { useRootContext: false },
     },
     {
+        path: '/game-download',
+        name: 'GameDownload',
+        component: () => import('@/pages/GameDownload.vue'),
+        meta: { useRootContext: false },
+    },
+    {
         path: '/downloads',
         name: 'Downloads',
         component: () => import('@/pages/Downloads.vue'),

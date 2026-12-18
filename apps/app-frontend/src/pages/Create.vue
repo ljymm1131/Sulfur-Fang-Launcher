@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { FolderOpenIcon, LeftArrowIcon, SparklesIcon } from '@modrinth/assets'
 import { BigOptionButton, Button, defineMessages, useVIntl } from '@modrinth/ui'
-import { inject } from 'vue'
+import { computed, inject, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+
+import { invoke } from '@tauri-apps/api/core'
 
 const { formatMessage } = useVIntl()
 const router = useRouter()
@@ -51,6 +53,18 @@ const messages = defineMessages({
     addMinecraftFolder: {
         id: 'create.add-minecraft-folder',
         defaultMessage: 'Add .minecraft folder',
+    },
+    gameDownloadTitle: {
+        id: 'create.game-download.title',
+        defaultMessage: 'Game Download Center',
+    },
+    gameDownloadDescription: {
+        id: 'create.game-download.description',
+        defaultMessage: 'Download Java, Bedrock, Horizon or play Eaglercraft.',
+    },
+    backToCreate: {
+        id: 'create.back-to-create',
+        defaultMessage: 'Back to create',
     },
 })
 
@@ -104,6 +118,15 @@ function handleImportExisting() {
                     @click="handleImportExisting"
                 />
             </div>
+
+            <BigOptionButton
+                data-onboarding-id="creation-game-download"
+                :icon="SparklesIcon"
+                :title="formatMessage(messages.gameDownloadTitle)"
+                :description="formatMessage(messages.gameDownloadDescription)"
+                no-icon-box
+                @click="router.push('/game-download')"
+            />
 
             <Button type="quiet" class="self-start" @click="navigateBack">
                 <LeftArrowIcon class="size-4" stroke-width="2" />
